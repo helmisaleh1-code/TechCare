@@ -1,0 +1,3 @@
+@extends('layout')
+@section('title','Pelanggan')
+@section('content')<div class="page-head"><div><span class="eyebrow">ADMIN CONSOLE</span><h1>Pelanggan</h1><p>Daftar akun mahasiswa terdaftar.</p></div></div>@include('admin.nav')<section class="panel table-scroll"><table><thead><tr><th>Nama</th><th>Email</th><th>Jumlah pesanan</th><th>Terdaftar</th></tr></thead><tbody>@forelse($customers as $c)<tr><td>{{ $c->name }}</td><td>{{ $c->email }}</td><td>{{ $c->bookings_count }}</td><td>{{ $c->created_at->format('d/m/Y') }}</td></tr>@empty<tr><td colspan="4">Belum ada pelanggan.</td></tr>@endforelse</tbody></table>@include('pagination',['pager'=>$customers])</section>@endsection

@@ -1,0 +1,1 @@
+@if($pager->hasPages())<div class="pagination">@if($pager->previousPageUrl())<a class="btn outline small" href="{{ $pager->previousPageUrl() }}">← Sebelumnya</a>@endif <span>Halaman {{ $pager->currentPage() }} / {{ $pager->lastPage() }}</span>@if($pager->nextPageUrl())<a class="btn outline small" href="{{ $pager->nextPageUrl() }}">Selanjutnya →</a>@endif</div>@endif
