@@ -1,0 +1,41 @@
+TECHCARE V2.0 — TAHAP 8.1–8.6 (UPDATE LARAVEL)
+
+1. Backup project dan database dahulu. Jangan gunakan migrate:fresh.
+2. Ekstrak isi paket ke C:\xampp2\htdocs\techcare (bukan folder Python).
+   routes/web.php dan resources/views/admin/nav.blade.php diganti menggunakan
+   versi lengkap dari source MVP sebelumnya. Jika pernah diubah sendiri,
+   bandingkan dengan backup dan gabungkan perubahan sebelum menimpa.
+3. Jalankan di PowerShell:
+   cd C:\xampp2\htdocs\techcare
+   php artisan optimize:clear
+   php artisan migrate
+   php artisan route:list --path=diagnostics
+   php artisan serve --host=127.0.0.1 --port=8000
+4. Login admin yang sudah ada, buka http://127.0.0.1:8000/admin/diagnostics.
+   Klik Buat kode pemeriksaan, salin kode sekali pakai (berlaku 30 menit).
+5. Buka terminal PowerShell lain. Dari folder project, gunakan:
+   powershell -NoProfile -File .\uji-diagnostik-demo.ps1
+   Jika kebijakan eksekusi menolak file, baca script dan jalankan perintahnya
+   secara manual di terminal. Jangan ubah kebijakan keamanan Windows.
+6. Kode dikonsumsi setelah laporan diterima; buat kode baru untuk tes ulang.
+   Script hanya mengirim data fiktif dengan persetujuan eksplisit, bukan data laptop.
+7. Refresh menu admin, buka Detail, isi catatan dan status, simpan. Hapus demo
+   jika selesai. Coba akses halaman admin sebagai mahasiswa: harus 403.
+8. Pengujian tambahan: php artisan test --filter=DiagnosticFlowTest
+   Pastikan phpunit.xml menggunakan SQLite :memory: sebelum menjalankan tes.
+
+Integrasi Python belum termasuk. Tahap berikutnya: preview data + persetujuan
+pengguna sebelum satu kali submit. Jangan gunakan kode admin permanen di EXE.
+Tidak ada autorun, pengambilan data pribadi, pengiriman tersembunyi, atau scan
+berkelanjutan. Kode hanya memberi izin mengirim, bukan membaca laporan.
+
+Penyimpanan: tabel diagnostic_codes dan diagnostics (report JSON). Token di DB
+berupa hash, sementara token asli ditampilkan satu kali melalui sesi admin.
+Persetujuan dicatat oleh server berdasarkan pernyataan pengirim, bukan bukti
+persetujuan yang independen. Jangan log header Authorization atau body request.
+Untuk hosting: HTTPS, APP_DEBUG=false, APP_ENV=production, pengaturan trusted
+proxy yang sesuai, batas request di webserver, backup dan kebijakan retensi.
+Batasi akses server dan database; tidak ada fitur pengiriman data ke pihak lain.
+
+Validasi: PHP lint dilakukan pada paket. Laravel runtime dan tes fitur belum
+bisa dijalankan di lingkungan pembuat karena dependensi Composer tidak tersedia.
